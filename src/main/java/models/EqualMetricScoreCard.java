@@ -70,11 +70,15 @@ public class EqualMetricScoreCard extends MetricModel {
         return pragmatic.getComprehensiveness();
     }
     
+    public double getAuthorityScore(){
+        return social.getAuthority();
+    }
+    
     public double getOverallScore(){
         
         //calculateSubScores();
         
-        overall_score = (pragmatic.getScore() + semantic.getScore() + syntactic.getScore()) / 3;
+        overall_score = (pragmatic.getScore() + semantic.getScore() + syntactic.getScore() + social.getScore())/ 4;
         
         
         return overall_score;

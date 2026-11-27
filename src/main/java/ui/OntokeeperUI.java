@@ -470,7 +470,7 @@ public class OntokeeperUI extends javax.swing.JFrame {
 
             },
             new String [] {
-                "File", "SYNTACTIC", "Richness", "Lawfulness", "Structure", "SEMANTIC", "Clarity", "Consitency", "Interpretability", "PRAGMATIC", "Comprehensivness", "Adaptability", "Ease of Use", "OVERALL SCORE"
+                "File", "SYNTACTIC", "Richness", "Lawfulness", "Structure", "SEMANTIC", "Clarity", "Consitency", "Interpretability", "PRAGMATIC", "Comprehensivness", "Adaptability", "Ease of Use", "SOCIAL", "Authority", "OVERALL SCORE"
             }
         ));
         batchTable.setAutoResizeMode(javax.swing.JTable.AUTO_RESIZE_ALL_COLUMNS);
@@ -1442,25 +1442,32 @@ public class OntokeeperUI extends javax.swing.JFrame {
         score_cards.forEach(card->{
             
             
-            Object[] o = new Object[14];
+            Object[] o = new Object[16];
             o[0] = card.getOntologyId();
             
+            //SYNTACTIC
             o[1] = card.getSyntacticScore();
             o[2] = card.getRichnessScore();
             o[3] = card.getLawfulnessScore();
             o[4] = card.getStructureScore();
             
+            //SEMANTIC
             o[5] = card.getSemanticScore();
             o[6] = card.getClarityScore();
             o[7] = card.getConsistencyScore();
             o[8] = card.getInterpertabilityScore();
             
+            //PRAGMATIC
             o[9] = card.getPragmaticScore();
             o[10] = card.getComprehensivenessCore();
             o[11] = card.getAdaptabilityScore();
             o[12] = card.getEaseOfUseScore();
             
-            o[13] = card.getOverallScore();
+            //SOCIAL
+            o[13] = card.getSocialScore();
+            o[14] = card.getSocialScore();
+            
+            o[15] = card.getOverallScore();
             
         
             

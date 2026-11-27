@@ -89,7 +89,7 @@ public class BatchScoringTask extends Thread{
             
         }
         catch (Exception e){
-            System.out.println("Error");
+            System.out.println("Error e: " + e.getMessage().toString());
         }
         finally{
             md.dispose();

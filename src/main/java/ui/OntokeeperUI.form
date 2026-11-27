@@ -612,7 +612,7 @@
                 <Component class="javax.swing.JTable" name="batchTable">
                   <Properties>
                     <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-                      <Table columnCount="14" rowCount="0">
+                      <Table columnCount="16" rowCount="0">
                         <Column editable="true" title="File" type="java.lang.Object"/>
                         <Column editable="true" title="SYNTACTIC" type="java.lang.Object"/>
                         <Column editable="true" title="Richness" type="java.lang.Object"/>
@@ -626,12 +626,24 @@
                         <Column editable="true" title="Comprehensivness" type="java.lang.Object"/>
                         <Column editable="true" title="Adaptability" type="java.lang.Object"/>
                         <Column editable="true" title="Ease of Use" type="java.lang.Object"/>
+                        <Column editable="true" title="SOCIAL" type="java.lang.Object"/>
+                        <Column editable="true" title="Authority" type="java.lang.Object"/>
                         <Column editable="true" title="OVERALL SCORE" type="java.lang.Object"/>
                       </Table>
                     </Property>
                     <Property name="autoResizeMode" type="int" value="4"/>
                     <Property name="columnModel" type="javax.swing.table.TableColumnModel" editor="org.netbeans.modules.form.editors2.TableColumnModelEditor">
                       <TableColumnModel selectionModel="0">
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
+                        <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
+                          <Title/>
+                          <Editor/>
+                          <Renderer/>
+                        </Column>
                         <Column maxWidth="-1" minWidth="-1" prefWidth="-1" resizable="true">
                           <Title/>
                           <Editor/>

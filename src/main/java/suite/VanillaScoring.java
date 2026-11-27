@@ -40,6 +40,7 @@ import suite.syntactic.Richness;
 import suite.syntactic.Structure;
 import suite.syntactic.Syntactic;
 import suite.social.AuthorityHelper;
+import suite.social.Social;
 import util.ConfigFlags;
 import util.SQLController;
 
@@ -309,12 +310,14 @@ public class VanillaScoring {
         } catch (IOException e) {
             e.printStackTrace();
         } catch (Exception e) {
-            System.out.println("error");
+            System.out.println("error: e: " + e.toString());
         }
 
         System.out.println("Count of score cards: " + score_cards.size());
         
         //calculate social score here
+        
+        
         Map<String, Long> Test = new HashMap<>();
         Set<String> ontologyLibraryList = SQLController.getInstance().getOntologyLibraryList();
         
@@ -324,11 +327,11 @@ public class VanillaScoring {
             
             Set<String> uris = SQLController.getInstance().getURIsOfOntology(o);
             
-            //Test.put(o, Long.valueOf(0));
+           
             long sharedCount = 0;
             for(var u : uris){
                 sharedCount += SQLController.getInstance().getSharedCountOfURI(o, u);
-                //System.out.println(sharedCount);
+                
             }
             
             Test.put(o, Long.valueOf(sharedCount));
@@ -337,14 +340,30 @@ public class VanillaScoring {
             
         }
         
+        
+        long total_library_links = 0;
+        
         for(var e : Test.entrySet()){
             
             System.out.println(e.getKey() + " has " + e.getValue());
+            total_library_links +=e.getValue().longValue();
             
         }
         
+        System.out.println("Count: "+ total_library_links);
+        
         for(var card : score_cards){
-            System.out.println(card.getIRI().toString());
+            Social social_score = new Social();
+            long total_links = Test.get(card.getIRI().toString()).longValue();
+
+            social_score.setEqualWeightedScoring();
+            social_score.updateAuthority(total_links, total_library_links);
+            
+            //System.out.println(card.getIRI().toString());
+            social_score.calculate();
+            //System.out.println("\t" + social_score.getScore());
+            card.updateSocial(social_score);
+            card.getSocialScore();
         }
         
         return score_cards;

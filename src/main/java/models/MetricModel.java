@@ -39,6 +39,9 @@ public abstract class MetricModel implements Serializable {
         return iri;
     }
     
+    public void updateSocial(Social new_social){
+        social = new_social;
+    }
     
     
     public void setOntologyName(String value){
