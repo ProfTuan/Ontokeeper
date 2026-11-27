@@ -64,6 +64,35 @@ public class AuthorityHelper {
     
     public void tallyMatches(IRI entity_iri){
         
+        System.out.println("PRINTIING NAMESPACe: " + entity_iri.getNamespace());
+        System.out.println("PRINTING SHORT FORM :" + entity_iri.getShortForm());
+        System.out.println("PRINTING FRAGMENT" + entity_iri.getFragment());
+        
+        String curie = extractCURIE(entity_iri);
+        
+        System.out.println("\t\t" + curie);
+        
+        for (var o : authority_ontologies.entrySet()) {
+
+            if(o.getKey().toString().equalsIgnoreCase(curie)){
+                
+            }
+            
+            /*
+            if (Pattern.compile(Pattern.quote(curie), Pattern.CASE_INSENSITIVE).matcher(o.getKey().toString()).find()) {
+                System.out.println("\t\t\tCURIE: " + curie + " matches IRI: " + o.getKey().toString());
+                Long value = o.getValue();
+                value = Long.sum(value.longValue(), 1);
+
+                o.setValue(value);
+            }
+            */
+        }
+
+
+    }
+    
+    private String extractCURIE(IRI entity_iri){
         String curie = "";
         
         if( entity_iri.toString().lastIndexOf("#")>0  ){
@@ -97,21 +126,7 @@ public class AuthorityHelper {
             curie = subSequence;
         }
         
-        System.out.println("\t\t" + curie);
-        
-        for (var o : authority_ontologies.entrySet()) {
-
-            if (Pattern.compile(Pattern.quote(curie), Pattern.CASE_INSENSITIVE).matcher(o.getKey().toString()).find()) {
-                System.out.println("\t\t\tCURIE: " + curie + " matches IRI: " + o.getKey().toString());
-                Long value = o.getValue();
-                value = Long.sum(value.longValue(), 1);
-
-                o.setValue(value);
-            }
-
-        }
-
-
+        return curie;
     }
     
     public static AuthorityHelper getInstance() {

@@ -47,6 +47,7 @@ import org.semanticweb.owlapi.reasoner.structural.StructuralReasonerFactory;
 import org.semanticweb.owlapi.util.DefaultPrefixManager;
 import suite.social.AuthorityHelper;
 import util.ConfigFlags;
+import util.SQLController;
 import wordnet.Lexicon;
 import wordnet.WordNetService;
 
@@ -745,6 +746,29 @@ public class OntologyExtractor extends OntologyDataSource {
     
     public void initAuthorityScoring(){
         AuthorityHelper.getInstance().addOntologies(ontology.getOntologyID().getOntologyIRI().get());
+        
+        SQLController instance = SQLController.getInstance();
+        
+        ontology.classesInSignature().forEach(o->{
+            
+            instance.addAuthorityData(ontology.getOntologyID().getOntologyIRI().get(), o.getIRI());
+            
+        });
+        
+        ontology.objectPropertiesInSignature().forEach(o->{
+            
+            instance.addAuthorityData(ontology.getOntologyID().getOntologyIRI().get(), o.getIRI());
+            
+        });
+        
+        ontology.dataPropertiesInSignature().forEach(o->{
+            instance.addAuthorityData(ontology.getOntologyID().getOntologyIRI().get(), o.getIRI());
+        });
+        
+        ontology.individualsInSignature().forEach(o->{
+            instance.addAuthorityData(ontology.getOntologyID().getOntologyIRI().get(), o.getIRI());
+        });
+        
     }
 
     
@@ -763,7 +787,25 @@ public class OntologyExtractor extends OntologyDataSource {
             AuthorityHelper ah = AuthorityHelper.getInstance();
             
             ontology.classesInSignature().forEach(o->ah.tallyMatches(o.getIRI()));
+            ontology.objectPropertiesInSignature().forEach(o->ah.tallyMatches(o.getIRI()));
+            ontology.dataPropertiesInSignature().forEach(o->ah.tallyMatches(o.getIRI()));
+            ontology.individualsInSignature().forEach(o->ah.tallyMatches(o.getIRI()));
             
+    }
+
+    public void testCURIE(IRI ontologyIdentifier) {
+       
+       OWLDocumentFormat format = owl_manager.getOntologyFormat(ontology);
+       
+       if(format != null && format.isPrefixOWLDocumentFormat()){
+           PrefixDocumentFormat prefixFormat = format.asPrefixOWLDocumentFormat();
+           Map<String, String> prefixMap = prefixFormat.getPrefixName2PrefixMap();
+           String defaultPrefix = prefixFormat.getDefaultPrefix();
+           
+           System.out.println("DEFAULT PREFIX: " + defaultPrefix);
+           
+       }
+       
     }
     
     

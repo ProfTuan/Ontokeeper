@@ -8,6 +8,9 @@ import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.text.DecimalFormat;
 import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.Map;
+import java.util.Set;
 import java.util.stream.Stream;
 import models.EqualMetricScoreCard;
 
@@ -38,6 +41,7 @@ import suite.syntactic.Structure;
 import suite.syntactic.Syntactic;
 import suite.social.AuthorityHelper;
 import util.ConfigFlags;
+import util.SQLController;
 
 public class VanillaScoring {
 
@@ -308,45 +312,40 @@ public class VanillaScoring {
             System.out.println("error");
         }
 
-        System.out.println("Count of score cords: " + score_cards.size());
+        System.out.println("Count of score cards: " + score_cards.size());
         
         //calculate social score here
+        Map<String, Long> Test = new HashMap<>();
+        Set<String> ontologyLibraryList = SQLController.getInstance().getOntologyLibraryList();
+        
+        System.out.println(ontologyLibraryList.size());
+        
+        for(var o : ontologyLibraryList){
+            
+            Set<String> uris = SQLController.getInstance().getURIsOfOntology(o);
+            
+            //Test.put(o, Long.valueOf(0));
+            long sharedCount = 0;
+            for(var u : uris){
+                sharedCount += SQLController.getInstance().getSharedCountOfURI(o, u);
+                //System.out.println(sharedCount);
+            }
+            
+            Test.put(o, Long.valueOf(sharedCount));
+            
+            
+            
+        }
+        
+        for(var e : Test.entrySet()){
+            
+            System.out.println(e.getKey() + " has " + e.getValue());
+            
+        }
         
         for(var card : score_cards){
-            IRI iri = card.getIRI();
-            try (Stream<Path> paths = Files.walk(Paths.get(folderPath))) {
-                
-                paths.forEach(p -> {
-                    String fileName = p.getFileName().toString();
-                    String folder = (folderPath.endsWith("/")) ? folderPath : folderPath + "/";
-                    
-                    if (fileName.contains(".owl") || fileName.contains(".rdf") || fileName.contains(".ttl")) {
-                        this.filePath = p.toFile().getAbsolutePath();
-                        
-                        OntologyExtractor oe = OntologyExtractor.getInstance();
-                        
-                        oe.loadOntologyFile(this.filePath);
-                        
-                        //oe.testCURIE();
-                        
-                        /*
-                        if(oe.getOntologyIdentifier() != iri){
-                            //oe.tallyMatches();
-                            //AuthorityHelper.getInstance().generateAuthorityScore(oe.getOntologyIdentifier());
-                        }
-                        */
-                        oe.countCURIE(iri);
-                    }
-                    
-                });
-                
-            } catch (IOException ex) {
-                System.getLogger(VanillaScoring.class.getName()).log(System.Logger.Level.ERROR, (String) null, ex);
-            }
+            System.out.println(card.getIRI().toString());
         }
-
-        OntologyExtractor.getInstance().printLibarayContents();
-        //OntologyExtractor.getInstance().printLibraryOntologyID();
         
         return score_cards;
     }
